@@ -235,3 +235,115 @@ def executar_jogo():
             tela.fill(VERDE)
             desenhar_texto("ACERTOU!", fonte_titulo, BRANCO, LARGURA_TELA // 2, 90)
             desenhar_texto(f"+{pontos_ganhos} pontos", fonte_grande, BRANCO, LARGURA_TELA // 2, 150)
+        elif resultado == "errou":
+            tela.fill(VERMELHO)
+            desenhar_texto("ERROU!", fonte_titulo, BRANCO, LARGURA_TELA // 2, 90)
+            desenhar_texto("+0 pontos", fonte_grande, BRANCO, LARGURA_TELA // 2, 150)
+        else:
+            tela.fill(CINZA)
+            desenhar_texto("ACABOU O TEMPO!", fonte_titulo, BRANCO, LARGURA_TELA // 2, 90)
+            desenhar_texto("+0 pontos", fonte_grande, BRANCO, LARGURA_TELA // 2, 150)
+
+        certa = pergunta["correta"]
+        desenhar_texto("Resposta certa:", fonte_pequena, BRANCO, LARGURA_TELA // 2, 215)
+        desenhar_varias_linhas(
+            pergunta["opcoes"][certa],
+            fonte_grande,
+            BRANCO,
+            LARGURA_TELA // 2,
+            255,
+            LARGURA_TELA - 80,
+        )
+        desenhar_varias_linhas(
+            pergunta["explicacao"],
+            fonte_media,
+            BRANCO,
+            LARGURA_TELA // 2,
+            340,
+            LARGURA_TELA - 120,
+        )
+        desenhar_texto(f"Total: {pontos} pontos", fonte_grande, BRANCO, LARGURA_TELA // 2, 425)
+        desenhar_texto("Aperte ENTER para continuar", fonte_pequena, BRANCO, LARGURA_TELA // 2, 540)
+
+    def desenhar_fim():
+        tela.fill(ROXO)
+        total = len(perguntas_partida)
+        desenhar_texto("FIM DE JOGO!", fonte_titulo, BRANCO, LARGURA_TELA // 2, 115)
+        desenhar_texto(f"Nivel: {dados_nivel()['nome']}", fonte_media, DOURADO, LARGURA_TELA // 2, 180)
+        desenhar_texto(f"Voce fez {pontos} pontos  (Recorde: {recorde})", fonte_grande, DOURADO, LARGURA_TELA // 2, 235)
+        desenhar_texto(f"Acertou {acertos} de {total} perguntas", fonte_grande, BRANCO, LARGURA_TELA // 2, 295)
+
+        if acertos == total:
+            mensagem = "Perfeito! Voce sabe usar IA com responsabilidade!"
+        elif acertos >= total / 2:
+            mensagem = "Mandou bem! Mas ainda da pra melhorar."
+        else:
+            mensagem = "Hora de aprender mais sobre o uso responsavel de IA!"
+        desenhar_texto(mensagem, fonte_media, BRANCO, LARGURA_TELA // 2, 370)
+
+        desenhar_texto(
+            "ENTER para voltar ao menu   |   ESC para sair",
+            fonte_pequena,
+            BRANCO,
+            LARGURA_TELA // 2,
+            490,
+        )
+
+    rodando = True
+    while rodando:
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                rodando = False
+
+            if evento.type == pygame.KEYDOWN:
+                if evento.key == pygame.K_ESCAPE:
+                    rodando = False
+                elif estado == "menu":
+                    if evento.key == pygame.K_1:
+                        nivel_atual = "facil"
+                    elif evento.key == pygame.K_2:
+                        nivel_atual = "medio"
+                    elif evento.key == pygame.K_3:
+                        nivel_atual = "dificil"
+                    elif evento.key == pygame.K_RETURN:
+                        iniciar_partida()
+                elif estado == "jogando":
+                    if evento.key == pygame.K_1:
+                        registrar_resposta(0)
+                    elif evento.key == pygame.K_2:
+                        registrar_resposta(1)
+                    elif evento.key == pygame.K_3:
+                        registrar_resposta(2)
+                    elif evento.key == pygame.K_4:
+                        registrar_resposta(3)
+                elif estado == "resposta" and evento.key == pygame.K_RETURN:
+                    proxima_pergunta()
+                elif estado == "fim" and evento.key == pygame.K_RETURN:
+                    estado = "menu"
+
+            if evento.type == pygame.MOUSEBUTTONDOWN:
+                if estado == "menu":
+                    for i, botao in enumerate(botoes_nivel):
+                        if botao.collidepoint(evento.pos):
+                            nivel_atual = chaves_niveis[i]
+                elif estado == "jogando":
+                    for i, caixa in enumerate(quadrados):
+                        if caixa.collidepoint(evento.pos):
+                            registrar_resposta(i)
+
+        if estado == "jogando" and tempo_restante() <= 0:
+            acabou_o_tempo()
+
+        if estado == "menu":
+            desenhar_menu()
+        elif estado == "jogando":
+            desenhar_pergunta()
+        elif estado == "resposta":
+            desenhar_resposta()
+        elif estado == "fim":
+            desenhar_fim()
+
+        pygame.display.flip()
+        relogio.tick(FPS)
+
+    pygame.quit()
