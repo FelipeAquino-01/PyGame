@@ -32,6 +32,7 @@ from src.funcoes import (
 )
 
 
+
 def desenhar_texto_quebrado(tela, texto, fonte, cor, x, y, largura_maxima):
     """Quebra textos longos em várias linhas para não ultrapassar a largura da tela."""
     palavras = texto.split(" ")
@@ -66,6 +67,21 @@ def desenhar_botao(tela, rect, texto, fonte, cor_fundo, cor_texto=BRANCO):
         rect.y + 12,
         rect.width - 30,
     )
+
+
+from src.funcoes import (
+    calcular_pontos,
+    jogador_perdeu,
+    limitar_valor,
+    verificar_colisao,
+    tomar_dano,
+)
+from src.sprites import pegar_sprite
+from src.dados import (
+    salvar_recorde,
+    carregar_recorde,
+)
+
 
 
 def executar_jogo():
@@ -198,7 +214,7 @@ def executar_jogo():
                 cor_resultado = VERMELHO
                 estado = "EXPLICACAO"
 
-        # ==================== DESENHO DAS TELAS ====================
+     
         tela.fill(AZUL_FUNDO)
 
         if estado == "MENU":

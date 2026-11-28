@@ -1,49 +1,39 @@
-# ==============================================================================
-# CONFIGURAÇÕES GERAIS DO JOGO - AI CHALLENGE
-# Dica para a apresentação: altere os valores abaixo para mudar o jogo ao vivo!
-# ==============================================================================
-
-# Janela e desempenho
-LARGURA_TELA = 800
+LARGURA_TELA = 900
 ALTURA_TELA = 600
-FPS = 60
-TITULO_JOGO = "AI Challenge - Uso Responsável de IA"
+FPS = 30
+TITULO_JOGO = "AI Challenge - Uso Responsavel de IA"
 
-# Regras principais (modificáveis facilmente na apresentação)
-VIDAS_INICIAIS = 3          # Quantidade de erros permitidos antes de perder
-PONTOS_BASE = 100           # Pontos ganhos por cada resposta certa
-BONUS_POR_SEGUNDO = 10      # Pontos extras por cada segundo restante no relógio
-
-# Modos de jogo: define quantidade de perguntas sorteadas e tempo (em segundos)
-MODOS_JOGO = {
-    "arcade": {
-        "nome": "Arcade",
-        "qtd_perguntas": 5,
-        "tempo": 15,
+# Niveis de dificuldade: quanto mais alto, menos tempo e mais pontos por acerto
+NIVEIS_DIFICULDADE = {
+    "facil": {
+        "nome": "Facil",
+        "tempo": 30,
+        "pontos": 100,
     },
-    "normal": {
-        "nome": "Normal",
-        "qtd_perguntas": 10,
-        "tempo": 25,
+    "medio": {
+        "nome": "Medio",
+        "tempo": 20,
+        "pontos": 150,
     },
-    "grande": {
-        "nome": "Grande",
-        "qtd_perguntas": 15,
-        "tempo": 35,
+    "dificil": {
+        "nome": "Dificil",
+        "tempo": 12,
+        "pontos": 250,
     },
 }
 
 # Cores (R, G, B)
 BRANCO = (255, 255, 255)
 PRETO = (0, 0, 0)
-CINZA = (212, 212, 212)
-AZUL_FUNDO = (25, 42, 75)
-AZUL_BOTAO = (52, 101, 164)
-VERDE = (39, 174, 96)
-VERMELHO = (192, 57, 43)
-AMARELO = (241, 196, 15)
+ROXO = (70, 23, 143)
+ROXO_ESCURO = (35, 8, 80)
+VERMELHO = (226, 27, 60)
+AZUL = (19, 104, 206)
+AMARELO = (216, 158, 0)
+VERDE = (38, 137, 12)
+CINZA = (90, 90, 90)
+DOURADO = (255, 200, 0)
 
-# Caminhos de arquivos
+CORES_RESPOSTAS = [VERMELHO, AZUL, AMARELO, VERDE]
+
 CAMINHO_RECORDE = "data/recorde.txt"
-CAMINHO_RANKING = "data/ranking.txt"
-CAMINHO_SPRITES = "assets/imagens/spritesheet.bmp"
