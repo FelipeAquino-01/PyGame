@@ -178,11 +178,7 @@ def executar_jogo():
             desenhar_texto(f"+{info['pontos']} pts", fonte_pequena, DOURADO, cx, ty + 90)
 
         desenhar_texto(
-<<<<<<< HEAD
-            "No jogo, clique na alternativa ou use 1, 2, 3 e 4 para responder",
-=======
             "Quando começar o jogo clique na alternativa ou use 1, 2, 3 e 4 para responder",
->>>>>>> 1ea4e0d (fix: esclarece texto do menu sobre teclas de nivel e respostas)
             fonte_pequena,
             BRANCO,
             LARGURA_TELA // 2,
