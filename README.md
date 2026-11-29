@@ -18,7 +18,7 @@
 
 ## Descrição do jogo
 
-O **AI Challenge** é um jogo de perguntas e respostas (quiz) sobre o uso responsável da Inteligência Artificial no cotidiano. As situações abordam checagem de informações geradas por IA, proteção de dados pessoais, combate ao plágio, reconhecimento de vieses e *deepfakes*, além da transparência no uso de ferramentas inteligentes.
+O AI Challenge é um jogo de perguntas e respostas (quiz) sobre o uso responsável da Inteligência Artificial no cotidiano. As situações abordam checagem de informações geradas por IA, proteção de dados pessoais, combate ao plágio, reconhecimento de vieses e *deepfakes*, além da transparência no uso de ferramentas inteligentes.
 
 A cada rodada, as perguntas são sorteadas aleatoriamente a partir de um banco de 15 questões. Quem responde mais rápido acumula mais pontos e, após cada resposta, o jogo exibe uma explicação educativa sobre a alternativa correta.
 
@@ -28,13 +28,13 @@ Responder corretamente às perguntas sorteadas dentro do tempo limite, mantendo 
 
 ## Modos de jogo
 
-- **Arcade:** partida rápida com menos perguntas e tempo reduzido por questão.
-- **Normal:** partida equilibrada com quantidade intermediária de perguntas e tempo padrão.
-- **Grande:** maratona completa com todas as 15 questões do banco de dados.
+- Facil: partida rápida com menos perguntas e tempo reduzido por questão.
+- Normal: partida equilibrada com quantidade intermediária de perguntas e tempo padrão.
+- Dificil: maratona completa com todas as 15 questões do banco de dados.
 
 ## Regras do jogo
 
-- No início da partida, o jogador escolhe entre os modos **Arcade**, **Normal** ou **Grande**.
+- No início da partida, o jogador escolhe entre os modos facil, normal ou grande.
 - Cada pergunta possui um cronômetro regressivo; responder antes de o tempo acabar garante pontos base mais bônus pelos segundos restantes.
 - Errar uma pergunta ou deixar o tempo zerar desconta uma vida.
 - Após cada escolha, o jogo exibe uma breve explicação sobre o uso responsável da IA relacionado à questão.
